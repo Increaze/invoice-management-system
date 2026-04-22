@@ -20,6 +20,7 @@ Invoice data and theme preference are persisted using `localStorage`.
 
 ## Live Demo
 
+https://invoice-management-system-eight.vercel.app/
 
 ## GitHub Repository
 
@@ -148,6 +149,8 @@ src/
     Sidebar.tsx
     StatusBadge.tsx
     icons.tsx
+  context/
+    ThemeContext.tsx  
   data/
     sampleInvoices.ts
   hooks/
