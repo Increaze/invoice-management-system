@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  color: #0c0e16;
+  background: #f8f8fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --accent: #7c5dfa;
+  --accent-hover: #9277ff;
+  --page-bg: #f8f8fb;
+  --surface: #ffffff;
+  --surface-soft: #f9fafe;
+  --surface-strong: #373b53;
+  --sidebar: #373b53;
+  --text: #0c0e16;
+  --text-strong: #141625;
+  --text-muted: #7e88c3;
+  --text-soft: #888eb0;
+  --line: #dfe3fa;
+  --shadow: 0 10px 30px rgba(72, 84, 159, 0.1);
+  --empty-shadow: rgba(126, 136, 195, 0.16);
+  --overlay: rgba(0, 0, 0, 0.45);
+  --badge-paid-bg: rgba(51, 214, 159, 0.08);
+  --badge-paid-text: #33d69f;
+  --badge-pending-bg: rgba(255, 143, 0, 0.08);
+  --badge-pending-text: #ff8f00;
+  --badge-draft-bg: rgba(55, 59, 83, 0.08);
+  --badge-draft-text: #373b53;
+  --danger: #ec5757;
+  --danger-hover: #ff9797;
+  --button-subtle-bg: #f9fafe;
+  --button-subtle-hover-bg: #dfe3fa;
+  --button-subtle-text: #7e88c3;
+  --button-dark-bg: #373b53;
+  --button-dark-hover-bg: #0c0e16;
+  --field-bg: #ffffff;
+  --field-border: #dfe3fa;
+}
+
+:root[data-theme="dark"] {
+  color: #ffffff;
+  background: #141625;
+  --page-bg: #141625;
+  --surface: #1e2139;
+  --surface-soft: #252945;
+  --surface-strong: #0c0e16;
+  --sidebar: #1e2139;
+  --text: #ffffff;
+  --text-strong: #ffffff;
+  --text-muted: #dfe3fa;
+  --text-soft: #888eb0;
+  --line: #252945;
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+  --empty-shadow: rgba(0, 0, 0, 0.28);
+  --overlay: rgba(0, 0, 0, 0.72);
+  --badge-draft-bg: rgba(223, 227, 250, 0.08);
+  --badge-draft-text: #dfe3fa;
+  --button-subtle-bg: #252945;
+  --button-subtle-hover-bg: #1e2139;
+  --button-subtle-text: #dfe3fa;
+  --button-dark-bg: #373b53;
+  --button-dark-hover-bg: #0c0e16;
+  --field-bg: #252945;
+  --field-border: #252945;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+input:not([type="checkbox"]),
+select {
+  appearance: none;
+}
+
+address {
+  font-style: normal;
+}
