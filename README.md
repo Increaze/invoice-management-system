@@ -23,6 +23,7 @@ Invoice data and theme preference are persisted using `localStorage`.
 
 ## GitHub Repository
 
+https://github.com/Increaze/invoice-management-system
 
 ## Tech Stack
 
@@ -82,12 +83,11 @@ Behavior supported:
 
 Users can filter invoices by:
 
-- All
 - Draft
 - Pending
 - Paid
 
-The invoice list updates immediately, and the empty state is shown when no invoice matches the selected filter.
+The invoice list updates immediately, and the state is shown when the invoice matches the selected filter.
 
 ### 5. Theme Toggle
 
@@ -138,6 +138,7 @@ src/
   components/
     DeleteModal.tsx
     EmptyState.tsx
+    Filter.tsx
     FormField.tsx
     FormSection.tsx
     InvoiceDetailView.tsx
@@ -153,6 +154,9 @@ src/
     useBodyLock.ts
     useEscape.ts
     useFocusTrap.ts
+  icons/
+    logo.svg
+    userProfile.svg
   utils/
     classes.ts
     cn.ts

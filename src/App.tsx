@@ -6,7 +6,7 @@ import { InvoiceListView } from "./components/InvoiceListView";
 import { InvoiceDetailView } from "./components/InvoiceDetailView";
 import { InvoiceDrawer } from "./components/InvoiceDrawer";
 import { DeleteModal } from "./components/DeleteModal";
-import { getStoredInvoices, getStoredTheme } from "./utils/storage";
+import { getStoredInvoices } from "./utils/storage";
 import { STORAGE_KEYS } from "./utils/constants";
 import { createInvoicePayload, hydrateInvoice } from "./utils/invoice";
 import { cn } from "./utils/cn";
@@ -18,7 +18,6 @@ type DrawerState = {
 };
 
 function App() {
-  const [theme, setTheme] = useState<"light" | "dark">(() => getStoredTheme());
   const [invoices, setInvoices] = useState<Invoice[]>(() => getStoredInvoices());
   const [selectedStatuses, setSelectedStatuses] = useState<InvoiceStatus[]>([]);
   const [selectedInvoiceId, setSelectedInvoiceId] = useState<string | null>(null);
@@ -30,11 +29,6 @@ function App() {
   });
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
   const filterRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem(STORAGE_KEYS.theme, theme);
-  }, [theme]);
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEYS.invoices, JSON.stringify(invoices));
@@ -87,11 +81,7 @@ function App() {
           filteredInvoices.length === 1 ? "invoice" : "invoices"
         }`;
 
-  const isDev = (import.meta as any).env.DEV;
-
-  function toggleTheme() {
-    setTheme((current) => (current === "light" ? "dark" : "light"));
-  }
+  const isDev = (import.meta as ImportMeta & { env: { DEV: boolean } }).env.DEV;
 
   function toggleStatus(status: InvoiceStatus) {
     setSelectedStatuses((current) =>
@@ -176,7 +166,7 @@ function App() {
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <Sidebar theme={theme} onToggleTheme={toggleTheme} />
+      <Sidebar />
 
       <main
         className={cn(

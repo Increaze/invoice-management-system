@@ -1,16 +1,11 @@
+import { useTheme } from "../context/ThemeContext";
 import { MoonIcon, SunIcon } from "./icons";
 import logo from "../icons/logo.svg";
 import userProfile from "../icons/userProfile.svg";
 
+export function Sidebar() {
+  const { theme, toggleTheme } = useTheme();
 
-
-export function Sidebar({
-  theme,
-  onToggleTheme,
-}: {
-  theme: "light" | "dark";
-  onToggleTheme: () => void;
-}) {
   return (
     <aside className="z-30 flex min-h-18 items-center justify-between bg-(--sidebar) md:min-h-screen md:w-25.75 md:flex-col md:rounded-r-[20px]">
       <div className="relative h-18 w-18 shrink-0 overflow-hidden rounded-r-[20px] bg-[linear-gradient(180deg,var(--accent)_0%,var(--accent-hover)_100%)] md:h-25.75 md:w-25.75">
@@ -24,9 +19,9 @@ export function Sidebar({
 
       <button
         type="button"
-        className="ml-auto grid h-12 w-12 place-items-center rounded-full text-(--text-muted) transition hover:bg-white/10 hover:text-white focus-visible:bg-white/10 focus-visible:text-white focus-visible:outline-none mb-4 md:ml-0"
+        className="mb-4 ml-auto grid h-12 w-12 place-items-center rounded-full text-(--text-muted) transition hover:bg-white/10 hover:text-white focus-visible:bg-white/10 focus-visible:text-white focus-visible:outline-none md:ml-0"
         aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-        onClick={onToggleTheme}
+        onClick={toggleTheme}
       >
         {theme === "light" ? <MoonIcon /> : <SunIcon />}
       </button>
